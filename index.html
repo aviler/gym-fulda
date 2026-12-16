@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Carrinho – ATLETICA + Extras</title>
+<style>
+  :root {
+    --bg: #141518;
+    --card: #1e2025;
+    --card-border: #2c2f36;
+    --text: #f2f3f5;
+    --muted: #9aa0aa;
+    --hover-border: #eb3a52;
+  }
+  body.light {
+    --bg: #f7f8fc;
+    --card: #ffffff;
+    --card-border: #e6e7ee;
+    --text: #111111;
+    --muted: #707070;
+    --hover-border: #eb3a52;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 40px 16px;
+    transition: background .25s, color .25s;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 12px;
+  }
+  h1 { font-size: 1.8rem; }
+  #themeToggle {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--card-border);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .2s;
+  }
+  #themeToggle:hover { border-color: var(--hover-border); }
+  .section-label {
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin: 26px 0 10px 4px;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow .2s, transform .15s, border-color .2s, background .25s;
+  }
+  .item:hover {
+    box-shadow: 0 4px 18px rgba(0,0,0,.25);
+    transform: translateY(-2px);
+    border-color: var(--hover-border);
+  }
+  .num {
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 24px;
+    text-align: right;
+  }
+  .item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background: #ddd;
+  }
+  .info { flex: 1; }
+  .title { font-weight: 700; font-size: 1rem; line-height: 1.3; }
+  .variant { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+  .shop {
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 700;
+    color: var(--muted);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 2px 10px;
+    margin-top: 6px;
+  }
+  .hint { font-size: .7rem; color: var(--muted); display: block; margin-top: 6px; opacity: .8; }
+  .total {
+    border-top: 1px solid var(--card-border);
+    margin-top: 20px;
+    padding-top: 16px;
+    font-size: .85rem;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>🛒 Minha Lista — Equipamentos</h1>
+    <button id="themeToggle" onclick="toggleTheme()">☀️ Modo claro</button>
+  </div>
+
+  <div class="section-label">ATLETICA</div>
+
+  <a class="item" href="https://atletica.de/en/products/r7-forge-power-rack-smith-machine-plate-loaded-224cm" target="_blank">
+    <span class="num">1.</span>
+    <img src="https://atletica.de/cdn/shop/files/555-1720_R7_Forge_Plate_Loaded_Cam01.webp?v=1796042472&width=160" alt="R7 Forge Power Rack">
+    <div class="info">
+      <div class="title">R7 Forge | Power Rack</div>
+      <div class="variant">224cm / Smith Machine</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/predator-thigh-hunter-set-polyurethane" target="_blank">
+    <span class="num">2.</span>
+    <img src="https://atletica.de/cdn/shop/files/555-3032_ATLETICA_PREDATOR_verstellbare_Hantelbank_mit_Attachments_16_a978d065-7118-4926-9cce-0d325082564b.webp?v=1777026149&width=160" alt="Predator Thigh Hunter PU">
+    <div class="info">
+      <div class="title">Predator | Thigh Hunter | Polyurethane</div>
+      <div class="variant">PU / Leg Option</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/color-bumper-plates-set-70kg" target="_blank">
+    <span class="num">3.</span>
+    <img src="https://atletica.de/cdn/shop/files/Hantelstangen_Bumper_Plates_Color_Set_70kg_1_e98ba59c-78b9-4b2b-892c-f07cf79e5717.webp?v=1771677695&width=160" alt="Color Bumper Plates 70kg">
+    <div class="info">
+      <div class="title">Color Bumper Plates SET | 70 kg</div>
+      <div class="variant">2×5 kg · 2×10 kg · 2×20 kg</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/1m2-maxprotect-fitness-floor-protection-mat-20mm-1" target="_blank">
+    <span class="num">4.</span>
+    <img src="https://atletica.de/cdn/shop/files/555-2355_555-2398_MaxProtect_Connectors_Top_0f21f0a0-004d-4f2b-a902-6b8715afe57c.webp?v=1751805226&width=160" alt="MaxProtect Flooring 20mm">
+    <div class="info">
+      <div class="title">1 m² MaxProtect Gym Flooring | 20 mm | 100×100 cm</div>
+      <div class="variant">+ Randstück 50 cm · Eckstück 15 cm · Qtd: 4</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/zeta-hybrid-barbell-for-limited-training-areas" target="_blank">
+    <span class="num">5.</span>
+    <img src="https://atletica.de/cdn/shop/files/Hantelstangen_Langhanteln_Zeta_geringe_Lange_fur_kleine_Raume_1.webp?v=1744105371&width=160" alt="Barbell Zeta">
+    <div class="info">
+      <div class="title">Barbell | Zeta | Shorter Length for Small Spaces</div>
+      <div class="variant">15 kg · 187 cm · punho 28 mm</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/fractional-plates-15-kg-set" target="_blank">
+    <span class="num">6.</span>
+    <img src="https://atletica.de/cdn/shop/files/Hantelstangen_Bumper_Plates_Fractional_15kg_Set_1.jpg?v=1703587753&width=160" alt="Fractional Plates 15kg">
+    <div class="info">
+      <div class="title">Minimalist Fractional Plates | 15 kg</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/weight-plate-storage-pegs-power-rack" target="_blank">
+    <span class="num">7.</span>
+    <img src="https://atletica.de/cdn/shop/files/555-1598_R7_PlateStorage_Cam06.webp?v=1791546188&width=160" alt="R7 Plate Storage">
+    <div class="info">
+      <div class="title">R7 Plate Storage</div>
+      <div class="variant">par · com sleeve vertical p/ barra</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/r7-power-rack-leg-blocker" target="_blank">
+    <span class="num">8.</span>
+    <img src="https://atletica.de/cdn/shop/files/555-1419_R7_Leg_Blocker_01.webp?v=1793106208&width=160" alt="R7 Leg Blocker">
+    <div class="info">
+      <div class="title">R7 Leg Blocker</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/u-bar-row" target="_blank">
+    <span class="num">9.</span>
+    <img src="https://atletica.de/cdn/shop/files/Zugriffe_Stangen_U-BarRow_1.jpg?v=1703676917&width=160" alt="U-Bar Landmine Row">
+    <div class="info">
+      <div class="title">U-Bar Landmine Row | Attachment</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/sling-trainer" target="_blank">
+    <span class="num">10.</span>
+    <img src="https://atletica.de/cdn/shop/files/Schlingentrainer_1.jpg?v=1715254848&width=160" alt="Sling Trainer">
+    <div class="info">
+      <div class="title">Sling Trainer</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/r7-landmine" target="_blank">
+    <span class="num">11.</span>
+    <img src="https://atletica.de/cdn/shop/files/555-1418_R7_Landmine_01.webp?v=1789474284&width=160" alt="R7 Landmine">
+    <div class="info">
+      <div class="title">R7 Landmine</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/bodybuilder-set-dip-belt-neck-pad" target="_blank">
+    <span class="num">12.</span>
+    <img src="https://atletica.de/cdn/shop/files/Zuggriffe_Sets_Weightlifting_Set.jpg?v=1764942406&width=160" alt="Bodybuilder Set">
+    <div class="info">
+      <div class="title">Bodybuilder Set</div>
+      <div class="variant">Dip Belt + Neck Pad</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/handle-row" target="_blank">
+    <span class="num">13.</span>
+    <img src="https://atletica.de/cdn/shop/files/Zugriffe_Stangen_HandleRow_1.jpg?v=1703676953&width=160" alt="Close-Grip Landmine Row">
+    <div class="info">
+      <div class="title">Close-Grip Landmine Row | Attachment</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/sz-grip" target="_blank">
+    <span class="num">14.</span>
+    <img src="https://atletica.de/cdn/shop/files/Zugriffe_Stangen_SZ-Griff_1.jpg?v=1703676661&width=160" alt="EZ Curl Bar Cable Attachment">
+    <div class="info">
+      <div class="title">EZ Curl Bar Cable Attachment</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/pro-collars" target="_blank">
+    <span class="num">15.</span>
+    <img src="https://atletica.de/cdn/shop/files/Hantelstangen_Hantelverschlusse_Pro_Hantelverschlusse_1.jpg?v=1703512105&width=160" alt="Pro Barbell Collars">
+    <div class="info">
+      <div class="title">Pro | Barbell Collars</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/v-grip" target="_blank">
+    <span class="num">16.</span>
+    <img src="https://atletica.de/cdn/shop/files/Zugriffe_Stangen_V-Griff_1.jpg?v=1703676637&width=160" alt="V-Grip">
+    <div class="info">
+      <div class="title">V-Grip</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://atletica.de/en/products/triceps-rope" target="_blank">
+    <span class="num">17.</span>
+    <img src="https://atletica.de/cdn/shop/files/Zugriffe_Stangen_Trizepsseil_1.jpg?v=1703676773&width=160" alt="Triceps Rope">
+    <div class="info">
+      <div class="title">Triceps Rope</div>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <div class="section-label">FORA DA ATLETICA</div>
+
+  <a class="item" href="https://shop.antworks.at/en/products/revolverboard-drehbares-hangboard-aus-eschenholz" target="_blank">
+    <span class="num">18.</span>
+    <img src="https://shop.antworks.at/cdn/shop/files/revolverboard-hangboard-eschenholz.jpg" alt="Revolverboard Hangboard" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22><rect width=%2280%22 height=%2280%22 rx=%226%22 fill=%22%23444%22/><text x=%2240%22 y=%2252%22 font-size=%2230%22 text-anchor=%22middle%22>🧗</text></svg>'">
+    <div class="info">
+      <div class="title">Revolverboard — Hangboard rotativo em fraxino</div>
+      <div class="variant">Rotação 360° · 8 posições de pegada · feito à mão na Áustria</div>
+      <span class="shop">Antworks</span>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://www.oliunid.com/de_ch/yy-vertical-penta-tragbare-klettergriffe" target="_blank">
+    <span class="num">19.</span>
+    <img src="https://www.oliunid.com/images/yy-vertical-penta-tragbare-klettergriffe.jpg" alt="YY Vertical Penta" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22><rect width=%2280%22 height=%2280%22 rx=%226%22 fill=%22%23444%22/><text x=%2240%22 y=%2252%22 font-size=%2230%22 text-anchor=%22middle%22>🧗</text></svg>'">
+    <div class="info">
+      <div class="title">YY Vertical Penta — Pegadas de escalada portáteis</div>
+      <div class="variant">Set de 2 peças · 8 tipos de pegada · 220 g · madeira</div>
+      <span class="shop">Oliunìd</span>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <a class="item" href="https://www.amazon.it/dp/B09MKS1LWR" target="_blank">
+    <span class="num">20.</span>
+    <img src="https://m.media-amazon.com/images/I/B09MKS1LWR._AC_SL160_.jpg" alt="EDIFIT Fitness Ball" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22><rect width=%2280%22 height=%2280%22 rx=%226%22 fill=%22%23444%22/><text x=%2240%22 y=%2252%22 font-size=%2230%22 text-anchor=%22middle%22>🏐</text></svg>'">
+    <div class="info">
+      <div class="title">EDIFIT Fitness Ball — Bola de Pilates</div>
+      <div class="variant">Com bomba · anti-estouro · 55 / 65 / 75 cm</div>
+      <span class="shop">Amazon</span>
+      <span class="hint">clique para abrir no site oficial ↗</span>
+    </div>
+  </a>
+
+  <div class="total">20 produtos · 23 peças no total (17 da Atletica + 3 extras)</div>
+</div>
+
+<script>
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+    const btn = document.getElementById('themeToggle');
+    const isLight = document.body.classList.contains('light');
+    btn.textContent = isLight ? '🌙 Modo escuro' : '☀️ Modo claro';
+    try { localStorage.setItem('cartTheme', isLight ? 'light' : 'dark'); } catch(e) {}
+  }
+  try {
+    if (localStorage.getItem('cartTheme') === 'light') {
+      document.body.classList.add('light');
+      document.getElementById('themeToggle').textContent = '🌙 Modo escuro';
+    }
+  } catch(e) {}
+</script>
+</body>
+</html>
