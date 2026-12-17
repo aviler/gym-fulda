@@ -107,7 +107,7 @@
   }
   .q{color:var(--accent);font-weight:700}
 
-  /* ---------- ingredient cards ---------- */
+  /* ---------- cooker settings ---------- */
   .card{
     background:var(--surface);border:1px solid var(--border);
     border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
@@ -120,6 +120,27 @@
   }
   .card-head h3{margin:0;font-size:.95rem;letter-spacing:.01em}
   .card-head span{font-size:.8rem;color:var(--muted)}
+
+  .set{
+    display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:14px;
+    padding:9px 16px;border-bottom:1px solid var(--border);
+    font-size:.93rem;align-items:baseline;
+  }
+  .set:last-of-type{border-bottom:none}
+  .set dt{color:var(--muted);font-size:.82rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+  .set dd{margin:0}
+  .card-foot{
+    padding:11px 16px;font-size:.86rem;color:var(--muted);
+    border-top:1px solid var(--border);background:var(--surface-2);
+  }
+  .card-foot b{color:var(--accent)}
+
+  /* ---------- ingredient cards ---------- */
+  .card-head .tag{
+    display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+    border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px;
+  }
 
   ul.ings{margin:0;padding:0;list-style:none}
   .ing{
@@ -135,12 +156,7 @@
   .ing .amt{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
   .ing input:checked ~ .name{color:var(--muted);text-decoration:line-through}
   .ing input:checked ~ .amt{opacity:.55}
-
-  .tag{
-    display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;
-    text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
-    border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px;
-  }
+  .ing em{color:var(--muted);font-size:.9em}
 
   /* ---------- footer ---------- */
   footer{
@@ -153,6 +169,7 @@
     ol.steps > li{padding:14px 15px 14px 58px}
     ol.steps > li::before{left:13px;top:14px;width:29px;height:29px;font-size:.88rem}
     .title-row{gap:14px}
+    .set{grid-template-columns:1fr;gap:2px;padding:10px 14px}
   }
 </style>
 </head>
@@ -163,7 +180,7 @@
     <div>
       <p class="kicker">Rice cooker meal prep · 4–5 servings</p>
       <h1>Pork Bento</h1>
-      <p class="sub">One rice cooker bowl: seasoned pork mince steam-cooked on foil over rice, carrot and green onion. Kimchi removed from the original — salt bumped to cover it.</p>
+      <p class="sub">One rice cooker bowl: seasoned pork mince steam-cooked over rice, carrot and green onion. Kimchi removed from the original — salt bumped to cover it.</p>
     </div>
     <button id="themeToggle" class="toggle" type="button" aria-pressed="false">
       <span class="ic" aria-hidden="true">🌙</span>
@@ -186,12 +203,13 @@
     <li>
       <h3>Rinse the rice and add the water</h3>
       <p>Rinse <span class="q">375 g short/medium grain rice</span> until the water runs mostly clear, drain well, put it in the rice cooker bowl, and add <span class="q">430 ml water</span>.</p>
-      <p class="why">Don't reduce the rice or water from here — that's what builds the steam and pressure that cooks the meat sitting on top.</p>
+      <p class="why">Don't reduce the rice or water from here — that's what builds the steam and pressure that cooks the meat sitting on top. Don't top the water up beyond 430 ml.</p>
     </li>
 
     <li>
-      <h3>Add the kombu and seasonings to the rice</h3>
-      <p>Add <span class="q">6 g kombu</span> (or 3 g MSG), <span class="q">8 g salt (1½–1¾ tsp)</span>, <span class="q">15 ml soy sauce (1 tbsp)</span>, <span class="q">15 ml sake (1 tbsp)</span>, <span class="q">15 ml mirin (1 tbsp)</span> and <span class="q">15 ml sesame oil (1 tbsp)</span>. Stir gently to combine.</p>
+      <h3>Add the seasonings, then lay the kombu on top</h3>
+      <p>Stir <span class="q">8 g salt (1½–1¾ tsp)</span>, <span class="q">15 ml soy sauce (1 tbsp)</span>, <span class="q">15 ml sake (1 tbsp)</span>, <span class="q">15 ml mirin (1 tbsp)</span> and <span class="q">15 ml sesame oil (1 tbsp)</span> into the rice and water. Then lay <span class="q">6 g kombu</span> flat on top of the rice — don't bury it.</p>
+      <p class="why">On top it won't scorch or stick to the pot bottom, and it lifts off cleanly after cooking. If you're using MSG (3 g) instead, just stir it into the liquid.</p>
     </li>
 
     <li>
@@ -201,24 +219,38 @@
     </li>
 
     <li>
-      <h3>Shape the meat and set it on top, on foil</h3>
-      <p>Tear a sheet of <span class="q">aluminium foil</span> and spray it with oil. Spread the marinated meat on it in a flat layer or a few big, meatball-like chunks about <span class="q">2–2.5 cm (0.8–1 in) thick</span>. Set the foil on top of the vegetables, leaving a <span class="q">finger-width gap around the edge</span>.</p>
-      <p class="why">Foil stops the meat from steaming into the rice, and the gap lets steam circulate so it cooks evenly. Keep the pieces big — small crumbles dry out.</p>
+      <h3>Shape the meat and set it on top</h3>
+      <p>Spread the marinated meat over the vegetables in a flat layer or a few big, meatball-like chunks about <span class="q">2–2.5 cm (0.8–1 in) thick</span>, leaving a <span class="q">finger-width gap around the edge</span> of the bowl. <em>Optional:</em> set it on an oiled sheet of <span class="q">aluminium foil</span> first.</p>
+      <p class="why">The gap lets steam circulate so it cooks evenly, and big pieces stay juicy. Foil isn't needed to cook it — it just lets you lift the meat out in one piece and keeps the juices out of the rice. Without it, the juices drip into the rice and add flavour.</p>
     </li>
 
     <li>
       <h3>Cook, then rest on keep-warm</h3>
-      <p>Run the normal rice program. When it finishes, leave it on <span class="q">keep-warm for at least 10 minutes</span>.</p>
-      <p class="why">That extra time is what ensures the meat is cooked through — thicker slabs need the full 10 minutes.</p>
+      <p>Run the standard <span class="q">Rice</span> program. When it beeps, leave the lid closed and let it sit on <span class="q">Keep Warm for at least 10 minutes</span> — don't unplug or open the lid during this.</p>
+      <p class="why">That rest is a cooking step, not a cooldown: the residual heat finishes the meat through to the center. Thicker slabs need the full 10 minutes.</p>
     </li>
 
     <li>
       <h3>Cool completely, then pack</h3>
-      <p>Open the lid and let everything cool fully before assembling. Fluff the rice, lift the meat off the foil and portion it. Top with <span class="q">nori, toasted sesame and mozzarella</span> if using.</p>
+      <p>Unplug, open the lid, lift off the kombu, and let everything cool fully before assembling. Fluff the rice, lift the meat out (off the foil, if you used it) and portion it. Top with <span class="q">nori, toasted sesame and mozzarella</span> if using.</p>
       <p class="why">Fridge 3 days · Freezer 2 months · Reheat in the microwave.</p>
     </li>
 
   </ol>
+
+  <h2>Your rice cooker <span class="hint">· Xiaomi Smart IH 3L</span></h2>
+
+  <div class="card">
+    <div class="card-head"><h3>Settings that work for this recipe</h3><span>5-cup / 0.8 L rice capacity</span></div>
+    <dl style="margin:0">
+      <div class="set"><dt>Program</dt><dd><b>Rice</b> (~40 min) — <em>not</em> Quick rice. Quick rice is tuned for plain rice and squeezes out the heat time the meat needs.</dd></div>
+      <div class="set"><dt>Batch size</dt><dd>Full recipe is 375 g rice ≈ <b>2.5 of 5 cups</b>, about half capacity — fine. Keep the veg + meat layer below the rim. If you want to follow the chef's small-cooker rule strictly, make half.</dd></div>
+      <div class="set"><dt>Water</dt><dd><b>430 ml only.</b> Don't use the pot's "5 cup" line, and don't top up — 430 ml is the correct ratio here.</dd></div>
+      <div class="set"><dt>Rest</dt><dd>Rice mode auto-switches to <b>Keep Warm</b> (runs 4 h). Use the first <b>10–15 min</b> of it, lid closed, then unplug. Don't just sit it unplugged — that cools too fast.</dd></div>
+      <div class="set"><dt>Doneness</dt><dd><b>71 °C / 160 °F</b> at the center of the thickest piece of meat. If short, a few more minutes on Keep Warm finishes it.</dd></div>
+    </dl>
+    <p class="card-foot"><b>Note:</b> 1000 W IH heats fast, so the standard cycle won't feel slow — but don't be tempted back to the 30-min mode with raw meat on top, and don't add extra water to "help" the meat cook.</p>
+  </div>
 
   <h2>Ingredients <span class="hint">· tap to tick off</span></h2>
 
@@ -227,7 +259,7 @@
     <ul class="ings">
       <li><label class="ing"><input type="checkbox" data-id="rice"><span class="name">Short/medium grain rice</span><span class="amt">375 g</span></label></li>
       <li><label class="ing"><input type="checkbox" data-id="water"><span class="name">Water</span><span class="amt">430 ml</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="kombu"><span class="name">Kombu <small>(or MSG)</small></span><span class="amt">6 g (or 3 g)</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="kombu"><span class="name">Kombu <em>(or MSG)</em></span><span class="amt">6 g (or 3 g)</span></label></li>
       <li><label class="ing"><input type="checkbox" data-id="salt-rice"><span class="name">Salt <span style="font-size:.75em;color:var(--accent);font-weight:700">· raised</span></span><span class="amt">8 g (1½–1¾ tsp)</span></label></li>
       <li><label class="ing"><input type="checkbox" data-id="soy-rice"><span class="name">Soy sauce</span><span class="amt">15 ml (1 tbsp)</span></label></li>
       <li><label class="ing"><input type="checkbox" data-id="sake-rice"><span class="name">Sake</span><span class="amt">15 ml (1 tbsp)</span></label></li>
@@ -262,15 +294,15 @@
   <div class="card">
     <div class="card-head"><h3>Equipment</h3><span>—</span></div>
     <ul class="ings">
-      <li><label class="ing"><input type="checkbox" data-id="cooker"><span class="name">Rice cooker — don't overfill it</span><span class="amt">4–5 L class</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="foil"><span class="name">Aluminium foil</span><span class="amt">1 sheet</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="spray"><span class="name">Cooking oil spray</span><span class="amt">—</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="cooker"><span class="name">Rice cooker — don't overfill it</span><span class="amt">Xiaomi 3L IH</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="foil"><span class="name">Aluminium foil <em>(optional)</em></span><span class="amt">1 sheet</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="spray"><span class="name">Cooking oil spray <em>(only if using foil)</em></span><span class="amt">—</span></label></li>
     </ul>
   </div>
 
   <footer>
     <p>Adapted from CHEF'S LABO — <em>“I lost 5kg in 3 month with These Rice Cooker Meal Prep Recipes”</em>, Pork Bento chapter (starts at 12:01).</p>
-    <p>Kimchi omitted · rice-side salt adjusted from 5 g → 8 g.</p>
+    <p>Kimchi omitted · rice-side salt adjusted from 5 g → 8 g · kombu laid on top · foil optional · settings tuned for Xiaomi Smart IH 3L (MFB14A0-2).</p>
   </footer>
 
 </div>
