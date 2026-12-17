@@ -157,6 +157,11 @@
   .ing input:checked ~ .name{color:var(--muted);text-decoration:line-through}
   .ing input:checked ~ .amt{opacity:.55}
   .ing em{color:var(--muted);font-size:.9em}
+  .ing .was{font-size:.72rem;color:var(--muted);display:block;line-height:1.2}
+
+  .unit-note{
+    margin:-2px 0 14px;font-size:.84rem;color:var(--muted);
+  }
 
   /* ---------- footer ---------- */
   footer{
@@ -180,7 +185,7 @@
     <div>
       <p class="kicker">Rice cooker meal prep · 4–5 servings</p>
       <h1>Pork Bento</h1>
-      <p class="sub">One rice cooker bowl: seasoned pork mince steam-cooked over rice, carrot and green onion. Kimchi removed from the original — salt bumped to cover it.</p>
+      <p class="sub">One rice cooker bowl: seasoned pork mince steam-cooked over rice, carrot and green onion. Kimchi removed; seasonings kept to tsp and slimmed to 2 tsp each — everything you measure with a spoon is in tsp.</p>
     </div>
     <button id="themeToggle" class="toggle" type="button" aria-pressed="false">
       <span class="ic" aria-hidden="true">🌙</span>
@@ -188,7 +193,7 @@
     </button>
   </header>
 
-  <p class="note"><b>Heads up:</b> the original recipe uses kimchi. It's been taken out here, and the rice-side salt raised from 5 g to 8 g to make up for the salt the kimchi and its brine would have carried.</p>
+  <p class="note"><b>As cooked:</b> kimchi is out and the rice-side salt stays at <b>1 tsp</b> (no bump). The four liquids — soy sauce, sake, mirin, sesame oil — are cut to <b>2 tsp each</b> (the original calls for 1 tbsp = 3 tsp each).</p>
 
   <h2>Assemble in this order <span class="hint">· meat first so it marinates</span></h2>
 
@@ -196,7 +201,7 @@
 
     <li>
       <h3>Season the meat first — it marinates while you prep the rice</h3>
-      <p>In a bowl, combine <span class="q">500 g pork (or chicken) mince</span>, <span class="q">5 g salt (1 tsp)</span>, a few cracks of <span class="q">black pepper</span>, <span class="q">5 ml sake (1 tsp)</span>, <span class="q">5 ml soy sauce (1 tsp)</span> and <span class="q">4 g minced garlic (½ tsp)</span>. Mix just until combined — don't overwork it. Set aside.</p>
+      <p>In a bowl, combine <span class="q">500 g pork (or chicken) mince</span>, <span class="q">1 tsp salt</span>, a few cracks of <span class="q">black pepper</span>, <span class="q">1 tsp sake</span>, <span class="q">1 tsp soy sauce</span> and <span class="q">½ tsp minced garlic</span>. Mix just until combined — don't overwork it. Set aside.</p>
       <p class="why">Doing this first gives the seasoning 10–15 minutes to get into the mince instead of sitting on the surface.</p>
     </li>
 
@@ -208,7 +213,7 @@
 
     <li>
       <h3>Add the seasonings, then lay the kombu on top</h3>
-      <p>Stir <span class="q">8 g salt (1½–1¾ tsp)</span>, <span class="q">15 ml soy sauce (1 tbsp)</span>, <span class="q">15 ml sake (1 tbsp)</span>, <span class="q">15 ml mirin (1 tbsp)</span> and <span class="q">15 ml sesame oil (1 tbsp)</span> into the rice and water. Then lay <span class="q">6 g kombu</span> flat on top of the rice — don't bury it.</p>
+      <p>Stir <span class="q">1 tsp salt</span>, <span class="q">2 tsp soy sauce</span>, <span class="q">2 tsp sake</span>, <span class="q">2 tsp mirin</span> and <span class="q">2 tsp sesame oil</span> into the rice and water. Then lay <span class="q">6 g kombu</span> flat on top of the rice — don't bury it.</p>
       <p class="why">On top it won't scorch or stick to the pot bottom, and it lifts off cleanly after cooking. If you're using MSG (3 g) instead, just stir it into the liquid.</p>
     </li>
 
@@ -253,18 +258,19 @@
   </div>
 
   <h2>Ingredients <span class="hint">· tap to tick off</span></h2>
+  <p class="unit-note">Every spoon-measured item is in <b>tsp</b> (1 tsp = 5 ml). Rice, water, meat and vegetables stay in g/ml because tsp isn't a sensible unit there.</p>
 
   <div class="card">
     <div class="card-head"><h3>Rice base &amp; vegetables</h3><span>into the bowl</span></div>
     <ul class="ings">
       <li><label class="ing"><input type="checkbox" data-id="rice"><span class="name">Short/medium grain rice</span><span class="amt">375 g</span></label></li>
       <li><label class="ing"><input type="checkbox" data-id="water"><span class="name">Water</span><span class="amt">430 ml</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="kombu"><span class="name">Kombu <em>(or MSG)</em></span><span class="amt">6 g (or 3 g)</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="salt-rice"><span class="name">Salt <span style="font-size:.75em;color:var(--accent);font-weight:700">· raised</span></span><span class="amt">8 g (1½–1¾ tsp)</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="soy-rice"><span class="name">Soy sauce</span><span class="amt">15 ml (1 tbsp)</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="sake-rice"><span class="name">Sake</span><span class="amt">15 ml (1 tbsp)</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="mirin"><span class="name">Mirin</span><span class="amt">15 ml (1 tbsp)</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="sesame-oil"><span class="name">Sesame oil</span><span class="amt">15 ml (1 tbsp)</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="kombu"><span class="name">Kombu <em>(or MSG, 3 g)</em></span><span class="amt">6 g</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="salt-rice"><span class="name">Salt</span><span class="amt">1 tsp</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="soy-rice"><span class="name">Soy sauce<span class="was">reduced from 3 tsp</span></span><span class="amt">2 tsp</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="sake-rice"><span class="name">Sake<span class="was">reduced from 3 tsp</span></span><span class="amt">2 tsp</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="mirin"><span class="name">Mirin<span class="was">reduced from 3 tsp</span></span><span class="amt">2 tsp</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="sesame-oil"><span class="name">Sesame oil<span class="was">reduced from 3 tsp</span></span><span class="amt">2 tsp</span></label></li>
       <li><label class="ing"><input type="checkbox" data-id="carrot"><span class="name">Carrot</span><span class="amt">1 (120–130 g)</span></label></li>
       <li><label class="ing"><input type="checkbox" data-id="green-onion"><span class="name">Green onion</span><span class="amt">80 g</span></label></li>
     </ul>
@@ -274,11 +280,11 @@
     <div class="card-head"><h3>For the meat</h3><span>mix first, marinate</span></div>
     <ul class="ings">
       <li><label class="ing"><input type="checkbox" data-id="pork"><span class="name">Pork or chicken mince</span><span class="amt">500 g</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="salt-meat"><span class="name">Salt</span><span class="amt">5 g (1 tsp)</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="salt-meat"><span class="name">Salt</span><span class="amt">1 tsp</span></label></li>
       <li><label class="ing"><input type="checkbox" data-id="pepper"><span class="name">Black pepper</span><span class="amt">some</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="sake-meat"><span class="name">Sake</span><span class="amt">5 ml (1 tsp)</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="soy-meat"><span class="name">Soy sauce</span><span class="amt">5 ml (1 tsp)</span></label></li>
-      <li><label class="ing"><input type="checkbox" data-id="garlic"><span class="name">Minced garlic</span><span class="amt">4 g (½ tsp)</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="sake-meat"><span class="name">Sake</span><span class="amt">1 tsp</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="soy-meat"><span class="name">Soy sauce</span><span class="amt">1 tsp</span></label></li>
+      <li><label class="ing"><input type="checkbox" data-id="garlic"><span class="name">Minced garlic</span><span class="amt">½ tsp</span></label></li>
     </ul>
   </div>
 
@@ -302,7 +308,7 @@
 
   <footer>
     <p>Adapted from CHEF'S LABO — <em>“I lost 5kg in 3 month with These Rice Cooker Meal Prep Recipes”</em>, Pork Bento chapter (starts at 12:01).</p>
-    <p>Kimchi omitted · rice-side salt adjusted from 5 g → 8 g · kombu laid on top · foil optional · settings tuned for Xiaomi Smart IH 3L (MFB14A0-2).</p>
+    <p>Kimchi omitted · rice salt kept at 1 tsp (no bump) · soy sauce, sake, mirin, sesame oil cut to 2 tsp each (from 3 tsp) · all seasonings in tsp · kombu on top · foil optional · settings for Xiaomi Smart IH 3L (MFB14A0-2).</p>
   </footer>
 
 </div>
